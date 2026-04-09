@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etudes ergonomiques de ARNGREN.net</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+      background: #f4f7f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #007acc;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Section Infos + Rapport */
+    .header-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 60px;
+      align-items: flex-start;
+    }
+
+    .info-box {
+      background: white;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: left;
+      min-width: 280px;
+    }
+
+    .report-box {
+      background: #e8f4ff;
+      border: 2px solid #007acc;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,122,204,0.15);
+      text-align: center;
+      min-width: 280px;
+    }
+
+    .report-box h2 {
+      margin-top: 0;
+      color: #007acc;
+    }
+
+    /* Boutons des maquettes */
+    .maquettes {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .button {
+      display: block;
+      margin: 18px auto;
+      padding: 18px 40px;
+      font-size: 1.15rem;
+      background-color: #007acc;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,122,204,0.2);
+    }
+
+    .button:hover {
+      background-color: #005fa3;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,122,204,0.3);
+    }
+
+    .description {
+      font-size: 0.95rem;
+      color: #555;
+      max-width: 650px;
+      margin: 8px auto 35px auto;
+      line-height: 1.5;
+    }
+
+    .button-recyclage {
+      background-color: #28a745;
+    }
+    .button-recyclage:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Etudes ergonomiques de ARNGREN.net</h1>
+
+    <!-- Section Infos + Rapport (côte à côte) -->
+    <div class="header-section">
+
+      <!-- Rapport PDF mis en avant à gauche -->
+      <div class="report-box">
+        <h2>📄 Rapport d'Ergonomie</h2>
+        <p><strong>Rapport PDF</strong></p>
+        <a href="IHM_arngren-M1MIAGE_SE20230306.pdf" target="_blank" class="button" style="background-color: #d32f2f; display: inline-block; padding: 14px 30px; font-size: 1.1rem;">
+          Voir le rapport PDF
+        </a>
+        <p style="font-size: 0.9rem; margin-top: 15px;">
+          Analyse des faiblesses ergonomiques (avec références) <br> du site Arngren.net<br>
+          et propositions de solutions.
+        </p>
+      </div>
+
+      <!-- Infos personnelles -->
+      <div class="info-box">
+        <strong>Nom :</strong> RAKOTONDRAVONY<br>
+        <strong>Prénoms :</strong> Wendy Karen<br>
+        <strong>NIE :</strong> SE20230306<br>
+        <strong>Master :</strong> M1 MIAGE (ESMIA Innovation)
+      </div>
+
+    </div>
+
+    <!-- Liste des maquettes -->
+    <div class="maquettes">
+      <h2 style="margin-bottom: 30px; color: #333;">Les Maquettes Réalisées (3)</h2>
+
+      <!-- Bouton Accueil -->
+      <a href="accueil.html" class="button">Accueil</a>
+      <div class="description">
+        Cette maquette présente la page d’accueil d’ARNGREN.net, avec le logo, présentation des activités, la navigation principale et les sections mises en avant.
+      </div>
+
+      <!-- Bouton Nos Produits -->
+      <a href="nos_produits.html" class="button">Nos Produits</a>
+      <div class="description">
+        Cette maquette montre la page “Nos Produits” avec la grille de produits (voitures, motos, électronique, ...), les options de tri et filtres, ainsi que les cartes détaillées de chaque article.
+      </div>
+
+      <!-- Bouton Recyclage -->
+      <a href="recylage.html" class="button button-recyclage">♻️ Recyclage</a>
+      <div class="description">
+        Cette maquette illustre le processus de recyclage chez Arngren : dépôt à Oslo, envoi par colis, et les différentes possibilités de contact.
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

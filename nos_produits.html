@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos produits - maquette</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    .search-input { transition: all 0.3s ease; }
+    .search-input:focus { width: 420px; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); }
+    .nav-link { position: relative; }
+    .nav-link:after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background-color: #2563eb; transition: width 0.3s; }
+    .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <img src="images/logo.png" alt="Logo ARNGREN" class="w-20 h-20 object-contain rounded-xl">
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">ARNGREN</h1>
+      </div>
+
+      <!-- Barre de recherche -->
+      <div class="flex-1 max-w-xl mx-8 hidden md:block">
+        <div class="relative">
+          <input type="text" id="search" 
+                 class="search-input w-full bg-gray-100 border border-gray-300 focus:border-blue-500 rounded-2xl py-4 pl-12 pr-6 text-lg outline-none"
+                 placeholder="Rechercher un véhicule, une moto, de l'électronique...">
+          <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 text-2xl"></i>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 text-gray-700">
+        <!-- Langue -->
+        <button class="flex items-center gap-2 hover:text-blue-600 transition-colors" aria-label="Changer de langue">
+          <span class="text-xl">🇫🇷</span>
+          <span class="text-sm font-medium">Français</span>
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+
+        <!-- Favoris -->
+        <button class="hover:text-blue-600 transition-colors" aria-label="Favoris">
+          <i class="fa-solid fa-heart text-2xl"></i>
+        </button>
+
+        <!-- Panier -->
+        <button class="flex items-center gap-2 hover:text-blue-600 transition-colors" aria-label="Panier">
+          <i class="fa-solid fa-shopping-cart text-2xl"></i>
+          <span class="text-sm font-medium hidden sm:inline">Panier</span>
+        </button>
+
+        <!-- Avatar -->
+        <div class="w-9 h-9 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-semibold cursor-pointer">WK</div>
+      </div>
+
+      <!-- Menu mobile -->
+      <button id="mobile-menu-btn" class="md:hidden text-3xl text-gray-700">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Navigation catégories -->
+    <nav class="bg-white border-t shadow-sm">
+      <div class="max-w-7xl mx-auto px-6">
+        <ul class="flex gap-8 text-sm font-medium text-gray-700 py-3 overflow-x-auto">
+          <li class="nav-link cursor-pointer">Accueil</li>
+          <li class="nav-link active text-blue-600 font-semibold border-b-2 border-blue-600 pb-1 cursor-pointer">Nos produits</li>
+          <li class="nav-link cursor-pointer">♻️ Recyclage</li>
+          <li class="nav-link cursor-pointer">Contact</li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <!-- Bannière Pâques -->
+  <div class="bg-gradient-to-r from-pink-100 to-yellow-100 py-3 text-center text-sm font-medium text-gray-700">
+    🐣 Offres spéciales de Pâques ! Profitez de réductions sur nos produits 🎉
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-8 flex gap-8">
+    <!-- Sidebar -->
+    <aside class="w-64 hidden lg:block">
+      <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-list"></i> Catégories
+      </h3>
+      <ul class="space-y-1 text-gray-700">
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"">
+          <i class="fa-solid fa-star"></i> Pour vous
+        </li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-car"></i> Voitures</li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-motorcycle"></i> Motos</li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-laptop"></i> Informatique</li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-mobile-screen"></i> Téléphonie</li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-sailboat"></i> Nautisme</li>
+        <li class="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 rounded-2xl cursor-pointer"><i class="fa-solid fa-bicycle"></i> Vélo & Sports</li>
+        <li class="flex items-center gap-3 px-4 py-3 bg-blue-100 text-blue-600 font-semibold rounded-2xl cursor-pointer">
+          <i class="fa-solid fa-star"></i> Top 50 Occasions
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="flex-1">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+        <div>
+          <p class="text-sm text-gray-500">Nos produits → Top Occasions</p>
+          <h2 class="text-3xl font-bold text-gray-900">Top 50 des meilleures affaires</h2>
+        </div>
+        <div class="text-sm text-gray-500 flex items-center gap-2">
+          50 résultats • Triés par : 
+          <select class="bg-white border border-gray-300 rounded-xl px-3 py-1 text-blue-600 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option>Popularité</option>
+            <option>Prix croissant</option>
+            <option>Prix décroissant</option>
+            <option>Année récente</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grille produits -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        
+        <!-- Carte 1 -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden group">
+          <div class="relative">
+            <img src="images/2020 PORSCHE CARRERA S.jfif" alt="Porsche 911 Carrera S 2021 - 42 500 km" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-2xl">Top vente</div>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm text-gray-500">Porsche • 2021</div>
+                <h4 class="font-semibold text-lg leading-tight mt-1">911 Carrera S - 42 500 km</h4>
+              </div>
+              <button onclick="toggleFavorite(this)" aria-label="Ajouter aux favoris" class="text-gray-400 hover:text-red-500 transition-colors">
+                <i class="fa-solid fa-heart text-2xl"></i>
+              </button>
+            </div>
+            <div class="flex justify-between items-end mt-6">
+              <div>
+                <span class="text-3xl font-bold text-gray-900">89 900 €</span>
+                <p class="text-xs text-gray-500">TTC • Occasion</p>
+              </div>
+              <button 
+                      class="bg-blue-600 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:bg-blue-700 transition-colors">
+                Voir détails
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 2 (Yamaha) - tu peux copier-coller et changer les infos/images -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden group">
+          <div class="relative">
+            <img src="images/A 2023-model Yamaha MT-07_.jfif" alt="Yamaha MT-07 2023 - 8 200 km" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm text-gray-500">Yamaha • 2023</div>
+                <h4 class="font-semibold text-lg leading-tight mt-1">MT-07 - 8 200 km</h4>
+              </div>
+              <button onclick="toggleFavorite(this)" aria-label="Ajouter aux favoris" class="text-gray-400 hover:text-red-500 transition-colors">
+                <i class="fa-solid fa-heart text-2xl"></i>
+              </button>
+            </div>
+            <div class="flex justify-between items-end mt-6">
+              <div>
+                <span class="text-3xl font-bold text-gray-900">7 490 €</span>
+                <p class="text-xs text-gray-500">TTC • Occasion</p>
+              </div>
+              <button 
+                      class="bg-blue-600 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:bg-blue-700 transition-colors">
+                Voir détails
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 3 (iPhone) -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden group">
+          <div class="relative">
+            <img src="images/iPhone 15 Pro Max 512GB.jfif" alt="Apple iPhone 15 Pro 256 Go 2024" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm text-gray-500">Apple • 2024</div>
+                <h4 class="font-semibold text-lg leading-tight mt-1">iPhone 15 Pro 256 Go</h4>
+              </div>
+              <button onclick="toggleFavorite(this)" aria-label="Ajouter aux favoris" class="text-gray-400 hover:text-red-500 transition-colors">
+                <i class="fa-solid fa-heart text-2xl"></i>
+              </button>
+            </div>
+            <div class="flex justify-between items-end mt-6">
+              <div>
+                <span class="text-3xl font-bold text-gray-900">920 €</span>
+                <p class="text-xs text-gray-500">TTC • Occasion</p>
+              </div>
+              <button  
+                      class="bg-blue-600 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:bg-blue-700 transition-colors">
+                Voir détails
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-12">
+        <button 
+                class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-8 py-3.5 rounded-2xl font-medium transition-colors">
+          Charger plus d'occasions
+        </button>
+      </div>
+    </main>
+  </div>
+
+ 
+  
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h4 class="text-white font-semibold mb-3">À propos</h4>
+        <p>Arngren est une boutique en ligne spécialisée dans les produits RC, modélisme, drones, véhicules électriques et électronique.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Contact</h4>
+        <p>Email : frithjof@arngren.net</p>
+        <p>Téléphone : +47 92 06 08 73</p>
+        <p>Oslo, Norvège</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Informations</h4>
+        <ul class="space-y-2">
+          <li class="hover:text-white cursor-pointer">Mentions légales</li>
+          <li class="hover:text-white cursor-pointer">Conditions d'utilisation</li>
+          <li class="hover:text-white cursor-pointer">Politique de confidentialité</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-xs mt-10 text-gray-500">
+      © 2026 ARNGREN.net - Refonte ergonomique réalisée dans le cadre du cours IHM
+    </div>
+  </footer>
+
+
+<!-- BOUTON FIXE “RETOUR À L’INTERFACE” PETIT -->
+<a href="index.html"
+   class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 text-sm rounded-xl font-bold shadow-md z-50 flex items-center gap-1 transition-transform duration-300 hover:scale-105">
+   ← Retour à l’interface (cliquable, pas partie de la maquette)
+</a>
+
+  <script>
+    // Menu mobile simple
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      alert("Menu mobile ouvert (tu peux améliorer avec un drawer Tailwind + Alpine.js)");
+    });
+
+    // Fonction favori
+    function toggleFavorite(btn) {
+      btn.classList.toggle('text-red-500');
+    }
+
+    // Recherche Enter
+    document.getElementById('search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        alert('Recherche lancée : ' + this.value);
+      }
+    });
+  </script>
+</body>
+</html>

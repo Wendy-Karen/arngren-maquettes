@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recyclage - maquette</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { 
+      font-family: 'Segoe UI', system-ui, sans-serif; 
+    }
+    .nav-link { 
+      position: relative; 
+    }
+    .nav-link:after { 
+      content: ''; 
+      position: absolute; 
+      bottom: -2px; 
+      left: 0; 
+      width: 0; 
+      height: 2px; 
+      background-color: #2563eb; 
+      transition: width 0.3s; 
+    }
+    .nav-link:hover:after, 
+    .nav-link.active:after { 
+      width: 100%; 
+    }
+    .search-input { 
+      transition: all 0.3s ease; 
+    }
+    .search-input:focus { 
+      width: 420px; 
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); 
+    }
+  </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <img src="images/logo.png" alt="Logo ARNGREN" class="w-20 h-20 object-contain rounded-xl">
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">ARNGREN</h1>
+      </div>
+
+      <!-- Barre de recherche -->
+      <div class="flex-1 max-w-xl mx-8 hidden md:block">
+        <div class="relative">
+          <input type="text" id="search" 
+                 class="search-input w-full bg-gray-100 border border-gray-300 focus:border-blue-500 rounded-2xl py-4 pl-12 pr-6 text-lg outline-none"
+                 placeholder="Rechercher un véhicule, une moto, de l'électronique...">
+          <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 text-2xl"></i>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 text-gray-700">
+        <!-- Langue -->
+        <button class="flex items-center gap-2 hover:text-blue-600 transition-colors" aria-label="Changer de langue">
+          <span class="text-xl">🇫🇷</span>
+          <span class="text-sm font-medium">Français</span>
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+
+        <!-- Favoris -->
+        <button class="hover:text-blue-600 transition-colors" aria-label="Favoris">
+          <i class="fa-solid fa-heart text-2xl"></i>
+        </button>
+
+        <!-- Panier -->
+        <button class="flex items-center gap-2 hover:text-blue-600 transition-colors" aria-label="Panier">
+          <i class="fa-solid fa-shopping-cart text-2xl"></i>
+          <span class="text-sm font-medium hidden sm:inline">Panier</span>
+        </button>
+
+        <!-- Avatar -->
+        <div class="w-9 h-9 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-semibold cursor-pointer">WK</div>
+      </div>
+
+      <!-- Menu mobile -->
+      <button id="mobile-menu-btn" class="md:hidden text-3xl text-gray-700">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Navigation catégories -->
+    <nav class="bg-white border-t shadow-sm">
+      <div class="max-w-7xl mx-auto px-6">
+        <ul class="flex gap-8 text-sm font-medium text-gray-700 py-3 overflow-x-auto">
+          <li class="nav-link cursor-pointer">Accueil</li>
+          <li class="nav-link cursor-pointer">Nos produits</li>
+          <li class="nav-link active text-blue-600 font-semibold border-b-2 border-blue-600 pb-1 cursor-pointer">♻️ Recyclage</li>
+          <li class="nav-link cursor-pointer">Contact</li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+<!-- BOUTON FIXE “RETOUR À L’INTERFACE” PETIT -->
+<a href="index.html"
+   class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 text-sm rounded-xl font-bold shadow-md z-50 flex items-center gap-1 transition-transform duration-300 hover:scale-105">
+   ← Retour à l’interface (cliquable, pas partie de la maquette)
+</a>
+
+  <div class="max-w-7xl mx-auto px-6 py-12 flex-1">
+    <div class="text-center mb-12">
+      <h1 class="text-5xl font-bold text-gray-900 mb-4">♻️ Recyclage Électronique</h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Arngren accepte <strong>gratuitement</strong> vos anciens petits appareils électroniques et produits de modélisme (RC / hobby) similaires à ceux que nous vendons.
+      </p>
+    </div>
+
+    <!-- Section importante pour les visiteurs internationaux -->
+    <div class="bg-blue-50 border border-blue-200 rounded-3xl p-8 mb-12 text-center">
+      <h3 class="text-xl font-semibold text-blue-900 mb-3">Vous n’êtes pas en Norvège ?</h3>
+      <p class="text-blue-800">
+        Pas de souci ! Vous pouvez nous <strong>envoyer vos appareils par colis postal</strong> (DHL, La Poste, etc.).<br>
+        <strong>Les frais d’envoi sont à votre charge.</strong><br>
+        Merci de nous contacter avant d’expédier pour confirmation.
+      </p>
+    </div>
+
+    <!-- Carte principale -->
+    <div class="bg-white rounded-3xl shadow-sm p-10 mb-12">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+            <i class="fa-solid fa-check-circle text-green-600"></i>
+            Ce que nous acceptons gratuitement
+          </h2>
+          <ul class="space-y-4 text-gray-700">
+            <li class="flex gap-3"><i class="fa-solid fa-check text-green-600 mt-1"></i> Petits appareils électroniques (téléphones, chargeurs, câbles, écouteurs...)</li>
+            <li class="flex gap-3"><i class="fa-solid fa-check text-green-600 mt-1"></i> Produits RC / modélisme (drones, voitures, avions, bateaux téléguidés, pièces détachées...)</li>
+            <li class="flex gap-3"><i class="fa-solid fa-check text-green-600 mt-1"></i> Électronique similaire à ce que nous vendons</li>
+          </ul>
+          <p class="mt-8 text-sm text-amber-600 font-medium bg-amber-50 p-4 rounded-2xl">
+            ⚠️ Ces déchets ne doivent jamais être jetés avec les ordures ménagères.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold mb-6 text-gray-900">Comment procéder ?</h2>
+          
+          <div class="space-y-10">
+            
+            <!-- Option 1 : Dépôt à Oslo -->
+            <div class="bg-green-50 border border-green-200 rounded-3xl p-8">
+              <h3 class="font-semibold text-xl mb-4 flex items-center gap-3">
+                <span class="text-green-600">1.</span> 
+                Dépôt à Oslo (gratuit)
+                <img src="https://flagcdn.com/w40/no.png" alt="Norvège" class="w-6 h-4 rounded-sm">
+              </h3>
+              <p class="text-gray-700 mb-6">
+                Vous pouvez déposer vos appareils <strong>directement chez Arngren</strong> ou dans les <strong>points de collecte</strong> (mini-stations) à Oslo :
+              </p>
+              
+              <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                  <p class="font-medium text-green-700 mb-2">→ Directement au siège Arngren (recommandé)</p>
+                  <p class="text-gray-600">
+                    Frithjof Arngren<br>
+                    Arngren Sky Commuter AS<br>
+                    Sondreveien 3K (Smestad)<br>
+                    0378 Oslo, Norvège
+                  </p>
+                </div>
+
+                <div>
+                  <p class="font-medium text-green-700 mb-2">→ Dans les mini-stations de collecte à Oslo</p>
+                  <ul class="text-gray-600 space-y-1 text-sm">
+                    <li>• Smestad</li>
+                    <li>• Grefsen</li>
+                    <li>• Sofienbergparken</li>
+                    <li>• Pilestredet park</li>
+                    <li>• Et d’autres mini-stations (10+ à venir)</li>
+                  </ul>
+                  <p class="text-xs text-gray-500 mt-3">
+                    Ces stations font partie du programme <strong>Operasjon Duppeditt</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2 : Envoi par colis -->
+            <div class="bg-white border border-gray-200 rounded-3xl p-8">
+              <h3 class="font-semibold text-xl mb-4 flex items-center gap-3">
+                <span class="text-blue-600">2.</span> 
+                Envoi par colis depuis l’étranger ou ailleurs en Norvège
+              </h3>
+              <p class="text-gray-600">
+                Vous pouvez nous <strong>envoyer vos appareils par la poste ou transporteur</strong> (frais d’envoi à votre charge).<br>
+                Nous vous recommandons de <strong>nous contacter avant</strong> pour confirmer que nous acceptons vos articles.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="mt-8 p-5 bg-gray-50 rounded-2xl border border-gray-100">
+            <p class="font-semibold text-gray-900">Contact :</p>
+            <p class="text-gray-700 mt-2">
+              Mobile : <a href="tel:+4792060873" class="hover:text-blue-600">+47 92 06 08 73</a><br>
+              Email : <a href="mailto:frithjof@arngren.net" class="text-blue-600 hover:underline">frithjof@arngren.net</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RENAS -->
+    <div class="bg-white rounded-3xl p-10 flex flex-col md:flex-row items-center gap-10">
+      <div class="w-40 flex-shrink-0">
+        <img src="images/rena_logo.png" 
+             alt="Logo RENAS" class="w-full object-contain">
+      </div>
+      <div>
+        <h2 class="text-2xl font-semibold mb-3">Nous sommes membres de RENAS</h2>
+        <p class="text-gray-700">
+          Arngren collabore avec <a href="#" class="text-blue-600 hover:underline">RENAS</a>, l’organisme principal de recyclage des déchets électriques et électroniques en Norvège.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bouton contact -->
+    <div class="text-center mt-16">
+      <a href="#" 
+         class="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white text-xl font-medium px-10 py-5 rounded-3xl transition-all shadow-lg hover:shadow-xl">
+        <i class="fa-solid fa-paper-plane"></i>
+        Contacter Arngren pour envoyer mes appareils
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h4 class="text-white font-semibold mb-3">À propos</h4>
+        <p>Arngren est une boutique en ligne spécialisée dans les produits RC, modélisme, drones, véhicules électriques et électronique.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Contact</h4>
+        <p>Email : frithjof@arngren.net</p>
+        <p>Téléphone : +47 92 06 08 73</p>
+        <p>Oslo, Norvège</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Informations</h4>
+        <ul class="space-y-2">
+          <li class="hover:text-white cursor-pointer">Mentions légales</li>
+          <li class="hover:text-white cursor-pointer">Conditions d'utilisation</li>
+          <li class="hover:text-white cursor-pointer">Politique de confidentialité</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-xs mt-10 text-gray-500">
+      © 2026 ARNGREN.net - Refonte ergonomique réalisée dans le cadre du cours IHM
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      alert("Menu mobile ouvert (simulation)");
+    });
+
+    document.getElementById('search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        alert('Recherche : ' + this.value);
+      }
+    });
+  </script>
+</body>
+</html>
